@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rainbows Thủ Đức - Chúc mừng 20/10</title>
+
+  <!-- Font SVN Velvetberries -->
+  <style>
+    @font-face {
+      font-family: 'SVN Velvetberries';
+      src: url('fonts/SVN-Velvetberries.ttf') format('truetype'),
+           url('fonts/SVN-Velvetberries.woff') format('woff'),
+           url('fonts/SVN-Velvetberries.woff2') format('woff2');
+      font-display: swap;
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- 🌹 Đóa hoa -->
+  <img id="flower" src="image/hoa-hong.png" alt="flower" />
+
+  <!-- 🌈 Logo -->
+  <img id="logo" src="image/Logo-LightMath.png" alt="Logo" />
+
+  <!-- 💖 Text chúc -->
+  <div id="text">
+    <div class="line1">Rainbows Thủ Đức</div>
+    <div class="line2">Chúc mừng Ngày Phụ nữ Việt Nam 20/10!</div>
+  </div>
+
+  <!-- 🎵 Nhạc -->
+  <audio id="music" preload="auto" src="music/nhac-tre-xinh-tuoi-viet-nam-v-music.mp3"></audio>
+
+  <script src="script.js"></script>
+
+  <!-- ✅ Cho phép phát nhạc khi click đầu tiên -->
+  <script>
+  music.load();
+
+  document.addEventListener('click', () => {
+    if (music.paused) {
+      music.volume = 1;
+      music.play().catch(err => console.warn('Không phát được nhạc:', err));
+    }
+  });
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (music.paused) {
+        music.play().catch(() => {});
+      }
+    }, 1000);
+  });
+</script>
+</body>
+</html>
